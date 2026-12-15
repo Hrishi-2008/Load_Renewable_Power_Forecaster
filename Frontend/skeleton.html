@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="test.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Load and Renewable Power Forecaster</h1><hr>
+    </header>
+
+    <main>
+        <h2>Input Details</h2>
+        <div>
+        <p>
+            Country
+            <select id="Country">
+            <option value="">Select a Country</option>
+            <option value="AT">Austria</option>
+            <option value="BE">Belgium</option>
+            <option value="CH">Switzerland</option>
+            <option value="CZ">Czech Republic (Czechia)</option>
+            <option value="DE">Germany</option>
+            <option value="DK">Denmark</option>
+            <option value="FR">France</option>
+            <option value="LU">Luxembourg</option>
+            <option value="NL">Netherlands</option>
+            <option value="NO">Norway</option>
+            <option value="PL">Poland</option>
+            <option value="SE">Sweden</option>
+            </select>
+        </p>
+        </div>
+        <div class="Dateoption">
+            <p>
+                Enter Initial Date :
+                <input type="date" id="date1" min="2022-01-01" max="2024-12-31"></input>
+                Enter Final Date :
+                <input type="date" id="date2" min="2022-01-01" max="2024-12-31"></input>
+            </p>
+        </div>
+        <button id="PredictBtn">Predict</button>
+
+        <h2>Output Plots :</h2>
+        
+        <div class="outputs">
+            <div>
+                <h2>Load Plot :</h2>
+                <canvas id="Load_Chart"></canvas>
+            </div>
+            <div>
+                <h2>Wind Power Plot :</h2>
+                <canvas id="Wind_Chart"></canvas>
+            </div>
+            <div>
+                <h2>Solar Power Plot :</h2>
+                <canvas id="Solar_Chart"></canvas>
+            </div>
+        </div>
+    </main>
+    
+</body>
+</html>

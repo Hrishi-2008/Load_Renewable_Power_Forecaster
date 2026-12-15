@@ -1,0 +1,117 @@
+Scenario A : Python backend (FastAPI)
+
+# backend.py (Example using FastAPI)
+from fastapi import FastAPI
+from my_ml_script import run_prediction_and_plot # Import your function
+
+app = FastAPI()
+
+@app.get("/predict")
+def predict_and_get_plot(input1: str, input2: str):
+    # This function runs the model, builds the Matplotlib plot, 
+    # and returns the Base64 image string we discussed earlier.
+    base64_image_string = run_prediction_and_plot(input1, input2)
+    
+    return {"plot_img": base64_image_string}
+
+
+Scenario B : When .pkl file is used
+
+import pickle
+
+# 1. Save the model (Do this once after training)
+with open('my_model.pkl', 'wb') as file:
+    pickle.dump(my_ml_model, file)
+
+# 2. Load the model in your backend (Takes less than a second)
+with open('my_model.pkl', 'rb') as file:
+    loaded_model = pickle.load(file)
+    
+# 3. Predict immediately when frontend requests it
+prediction = loaded_model.predict(user_inputs)
+
+
+Linking frontend with backend :
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ML Prediction Dashboard</title>
+    <style>
+        /* Your flexbox spacing rules from earlier */
+        .Date-input p {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .plot-container {
+            margin-top: 30px;
+        }
+        #plotImage {
+            max-width: 100%;
+            height: auto;
+            display: none; /* Hidden until plot is loaded */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="Date-input"> 
+        <p> 
+            Enter Initial Date : <input type="date" id="input1"></input> 
+            Enter Final Date : <input type="date" id="input2"></input> 
+        </p> 
+    </div>
+
+    <!-- Button to trigger the prediction -->
+    <button onclick="getPredictionPlot()">Generate Prediction Plot</button>
+
+    <!-- Container where the Matplotlib image will appear -->
+    <div class="plot-container">
+        <h3>Prediction Results:</h3>
+        <img id="plotImage" src="" alt="ML Prediction Plot">
+    </div>
+
+    <script>
+        // 1. Your date restriction logic from earlier
+        const input1 = document.getElementById('input1');
+        const input2 = document.getElementById('input2');
+
+        input1.addEventListener('change', function() {
+            if (this.value) {
+                input2.min = this.value;
+                if (input2.value && input2.value < this.value) {
+                    input2.value = "";
+                }
+            }
+        });
+
+        // 2. NEW: Function to connect to the Python backend
+        async function getPredictionPlot() {
+            const date1 = input1.value;
+            const date2 = input2.value;
+
+            if (!date1 || !date2) {
+                alert("Please select both dates first!");
+                return;
+            }
+
+            try {
+                // Send the inputs to your Python API (running locally on port 8000)
+                const response = await fetch(`http://127.0.0{date1}&end_date=${date2}`);
+                const data = await response.json();
+
+                // Inject the Base64 image string directly into the <img> tag
+                const imgElement = document.getElementById('plotImage');
+                imgElement.src = data.plot_img;
+                imgElement.style.display = 'block'; // Show the image
+            } catch (error) {
+                console.error("Error fetching the plot:", error);
+                alert("Failed to connect to the backend server.");
+            }
+        }
+    </script>
+</body>
+</html>
+
