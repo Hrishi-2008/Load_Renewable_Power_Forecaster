@@ -11,6 +11,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-from routers.Predictor import router as Predictor
+from Backend.routers.Predictor import router as Predictor
 
 app.include_router(Predictor)
