@@ -7,14 +7,15 @@ router = APIRouter()
 # Below code block is for importing.
 
 from pathlib import Path
+import lightgbm as lgb
+import numpy as np
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
-# Importing Models
+load_model = lgb.Booster(model_file=str(BASE_DIR / "Models" / "load_model.txt"))
+wind_model = lgb.Booster(model_file=str(BASE_DIR / "Models" / "wind_model.txt"))
+solar_model = lgb.Booster(model_file=str(BASE_DIR / "Models" / "solar_model.txt"))
 
-load_model = joblib.load(BASE_DIR / "Models" / "load_model.pkl")
-wind_model = joblib.load(BASE_DIR / "Models" / "wind_model.pkl")
-solar_model = joblib.load(BASE_DIR / "Models" / "solar_model.pkl")
 
 # Importing Data
 

@@ -1,9 +1,4 @@
 numpy
-pandas
-seaborn
-matplotlib
-scikit-learn
 lightgbm
-joblib
 fastapi
 uvicorn
