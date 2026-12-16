@@ -93,7 +93,9 @@ async function GetPredictions(){
 
     let country = CountryInput.value;
 
-    const url = `http://127.0.0.1:8000/predict`+`?country=${country}`+`&date1=${date1}`+`&date2=${date2}`;
+    // const url = `http://127.0.0.1:8000/predict`+`?country=${country}`+`&date1=${date1}`+`&date2=${date2}`;
+
+    const url = `https://fluxtrend-backend-service.onrender.com/predict`+`?country=${country}`+`&date1=${date1}`+`&date2=${date2}`;
 
     const response = await fetch(url);
     const result = await response.json();
