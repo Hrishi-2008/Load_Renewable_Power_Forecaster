@@ -3,67 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frontend</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Power Predictor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js" defer></script>
 </head>
-
 <body>
-
-    <header>
-        <h1>Load and Renewable Power Forecaster</h1><hr>
-    </header>
-
-    <main>
-        <h2>Input Details</h2>
-        <div>
-        <p>
-            Country
-            <select id="Country">
-            <option value="">Select a Country</option>
-            <option value="AT">Austria</option>
-            <option value="BE">Belgium</option>
-            <option value="CH">Switzerland</option>
-            <option value="CZ">Czech Republic (Czechia)</option>
-            <option value="DE">Germany</option>
-            <option value="DK">Denmark</option>
-            <option value="FR">France</option>
-            <option value="LU">Luxembourg</option>
-            <option value="NL">Netherlands</option>
-            <option value="NO">Norway</option>
-            <option value="PL">Poland</option>
-            <option value="SE">Sweden</option>
-            </select>
-        </p>
-        </div>
-        <div class="Dateoption">
-            <p>
-                Enter Initial Date :
-                <input type="date" id="date1" min="2022-01-01" max="2024-12-31"></input>
-                Enter Final Date :
-                <input type="date" id="date2" min="2022-01-01" max="2024-12-31"></input>
-            </p>
-        </div>
-        <button id="PredictBtn">Predict</button>
-
-        <h2>Output Plots :</h2>
-        
-        <div class="outputs">
-            <div>
-                <h2>Load Plot :</h2>
-                <canvas id="Load_Chart"></canvas>
+    <div class="container">
+        <header>
+            <h1>Load and Renewable Power Forecaster</h1>
+        </header>
+    </div><br>
+    <div class="container">
+        <h3>Input Details : </h3><br>
+        <div class="container row">
+            <div class="container col align-self-center">
+                <label for="Country">Country</label><br>
+                <select id="Country">
+                <option value="">Select a Country</option>
+                <option value="AT">Austria</option>
+                <option value="BE">Belgium</option>
+                <option value="CH">Switzerland</option>
+                <option value="CZ">Czech Republic (Czechia)</option>
+                <option value="DE">Germany</option>
+                <option value="DK">Denmark</option>
+                <option value="FR">France</option>
+                <option value="LU">Luxembourg</option>
+                <option value="NL">Netherlands</option>
+                <option value="NO">Norway</option>
+                <option value="PL">Poland</option>
+                <option value="SE">Sweden</option>
+                </select>
             </div>
-            <div>
-                <h2>Wind Power Plot :</h2>
-                <canvas id="Wind_Chart"></canvas>
+            <div class="container col">
+                <label for="Dateoption">Initial & Final Dates</label><br>
+                <button type="button" id="Dateoption" class="btn-outline theme-secondary max-w-100 justify-content-start" style="inline-size: 17rem;" id="datepicker4" aria-labelledby="datepicker4Label datepicker4Value" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged" data-bs-selected-dates='["2022-01-01", "2022-01-10"]' data-bs-date-min="2022-01-01" data-bs-date-max="2024-12-31">
+                    <span class="visually-hidden" id="datepicker4Label">Date range</span>
+                    <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+                    <span id="datepicker4Value" data-bs-datepicker-display data-bs-datepicker-end-placeholder="MM/DD/YYYY">MM/DD/YYYY – MM/DD/YYYY</span>
+                </button>
             </div>
-            <div>
-                <h2>Solar Power Plot :</h2>
-                <canvas id="Solar_Chart"></canvas>
+            <div class="container col align-self-center">
+                <button id="PredictBtn" type="button" class="btn-solid btn-styled theme-primary" style="--bs-btn-padding-x : 4rem">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" aria-hidden="true" viewBox="0 0 640 640"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M256 144C256 117.5 277.5 96 304 96L336 96C362.5 96 384 117.5 384 144L384 496C384 522.5 362.5 544 336 544L304 544C277.5 544 256 522.5 256 496L256 144zM64 336C64 309.5 85.5 288 112 288L144 288C170.5 288 192 309.5 192 336L192 496C192 522.5 170.5 544 144 544L112 544C85.5 544 64 522.5 64 496L64 336zM496 160L528 160C554.5 160 576 181.5 576 208L576 496C576 522.5 554.5 544 528 544L496 544C469.5 544 448 522.5 448 496L448 208C448 181.5 469.5 160 496 160z"/></svg>
+                    Predict
+                </button>
             </div>
         </div>
-    </main>
-    
+        <div id="AlertMsg" class="alert theme-danger d-none" role="alert"></div>
+
+        <div id="ChartsSection" class="d-flex flex-column gap-6 mt-6 d-none">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="h5 mb-4">Load Chart</h3>
+                    <canvas id="Load_Chart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="h5 mb-4">Wind Chart</h3>
+                    <canvas id="Wind_Chart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="h5 mb-4">Solar Chart</h3>
+                    <canvas id="Solar_Chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
