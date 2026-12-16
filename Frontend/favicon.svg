@@ -1,0 +1,104 @@
+<svg class="fluxtrend-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="FluxTrend Logo">
+    <defs>
+      <linearGradient id="ft-mainGrad" x1="15%" y1="85%" x2="85%" y2="15%">
+        <stop offset="0%" stop-color="#1966B8" />
+        <stop offset="30%" stop-color="#1DA1D2" />
+        <stop offset="65%" stop-color="#38C9A6" />
+        <stop offset="100%" stop-color="#D4E359" />
+      </linearGradient>
+
+      <linearGradient id="ft-barGrad" x1="20%" y1="90%" x2="80%" y2="10%">
+        <stop offset="0%" stop-color="#16579E" />
+        <stop offset="45%" stop-color="#1D98C7" />
+        <stop offset="80%" stop-color="#4AD09B" />
+        <stop offset="100%" stop-color="#D8E864" />
+      </linearGradient>
+
+      <linearGradient id="ft-topSwooshGrad" x1="10%" y1="50%" x2="90%" y2="20%">
+        <stop offset="0%" stop-color="#1C8FD1" />
+        <stop offset="40%" stop-color="#38D4DC" />
+        <stop offset="75%" stop-color="#58D69E" />
+        <stop offset="100%" stop-color="#DCE868" />
+      </linearGradient>
+
+      <linearGradient id="ft-botSwooshGrad" x1="20%" y1="85%" x2="90%" y2="30%">
+        <stop offset="0%" stop-color="#1A75C2" />
+        <stop offset="45%" stop-color="#28B8CC" />
+        <stop offset="80%" stop-color="#85DC82" />
+        <stop offset="100%" stop-color="#E2EC6B" />
+      </linearGradient>
+
+      <linearGradient id="ft-arrowGrad" x1="15%" y1="75%" x2="90%" y2="10%">
+        <stop offset="0%" stop-color="#1E88D4" />
+        <stop offset="45%" stop-color="#33C4B8" />
+        <stop offset="100%" stop-color="#6FE39C" />
+      </linearGradient>
+
+      <linearGradient id="ft-arrowFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#31B598" />
+        <stop offset="100%" stop-color="#228D82" />
+      </linearGradient>
+
+      <clipPath id="ft-hexOuterClip">
+        <path d="M 263 45 Q 275 38 287 45 L 432 130 Q 444 137 444 151 L 444 345 Q 444 359 432 366 L 287 455 Q 275 462 263 455 L 118 366 Q 106 359 106 345 L 106 151 Q 106 137 118 130 Z" />
+      </clipPath>
+
+      <mask id="ft-chartCutoutMask">
+        <rect width="512" height="512" fill="white" />
+        <path d="M 88 376 L 175 268 L 222 290 L 275 204 L 328 232 L 428 96" fill="none" stroke="black" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="175" cy="268" r="21" fill="black" />
+        <circle cx="222" cy="290" r="21" fill="black" />
+        <circle cx="275" cy="204" r="21" fill="black" />
+        <circle cx="328" cy="232" r="21" fill="black" />
+        <path d="M 206 458 C 175 415, 200 340, 290 312 C 380 284, 465 255, 452 168 C 482 195, 488 265, 425 312 C 362 359, 255 360, 212 405 C 198 422, 202 442, 216 458 Z" fill="black" stroke="black" stroke-width="10" />
+        <path d="M 245 404 C 285 365, 345 385, 432 332 C 380 390, 310 385, 245 404 Z" fill="black" stroke="black" stroke-width="8" />
+      </mask>
+
+      <!-- Mask to punch out the top swooshes transparently from the hexagon -->
+      <mask id="ft-hexTopCutoutMask">
+        <rect width="512" height="512" fill="white" />
+        <path d="M 118 134 C 165 102, 225 118, 285 130 C 335 140, 372 122, 384 78 C 388 122, 355 164, 285 160 C 215 156, 165 128, 114 152 Z" fill="black" />
+        <path d="M 76 226 C 95 182, 145 168, 195 168 C 155 178, 108 192, 76 226 Z" fill="black" />
+        <path d="M 92 325 C 62 285, 72 225, 135 202 C 175 188, 212 184, 238 166 C 215 198, 175 208, 135 224 C 95 240, 82 282, 92 325 Z" fill="black" />
+      </mask>
+    </defs>
+
+    <!-- Hexagon Frame & Vertical Chart Bars -->
+    <g mask="url(#ft-hexTopCutoutMask)">
+      <g clip-path="url(#ft-hexOuterClip)" mask="url(#ft-chartCutoutMask)">
+        <path d="M 106 366 L 106 142 L 275 42 L 444 142 L 444 366 L 414 366 L 414 162 L 275 76 L 136 162 L 136 366 Z" fill="url(#ft-mainGrad)" />
+        <rect x="150" y="290" width="38" height="175" fill="url(#ft-barGrad)" />
+        <rect x="203" y="298" width="38" height="167" fill="url(#ft-barGrad)" />
+        <rect x="256" y="224" width="38" height="241" fill="url(#ft-barGrad)" />
+        <rect x="309" y="244" width="38" height="221" fill="url(#ft-barGrad)" />
+        <rect x="362" y="162" width="38" height="303" fill="url(#ft-barGrad)" />
+      </g>
+    </g>
+
+    <!-- Wind / Flux Energy Swooshes -->
+    <g>
+      <path d="M 122 132 C 168 104, 225 120, 284 132 C 334 142, 370 124, 382 80 C 385 120, 352 158, 284 155 C 216 152, 168 126, 116 148 Z" fill="url(#ft-topSwooshGrad)" />
+      <path d="M 142 130 C 185 116, 235 132, 285 140 C 325 146, 356 134, 372 104 C 354 128, 322 136, 285 131 C 235 124, 185 110, 142 130 Z" fill="#9EF5EA" opacity="0.65" />
+      <path d="M 248 112 C 288 124, 332 122, 362 92 C 344 124, 296 134, 248 112 Z" fill="url(#ft-topSwooshGrad)" />
+      <path d="M 80 225 C 98 184, 146 170, 194 170 C 154 178, 110 192, 80 225 Z" fill="url(#ft-topSwooshGrad)" />
+      <path d="M 94 322 C 66 284, 76 226, 136 204 C 176 190, 212 186, 236 168 C 214 198, 174 206, 136 222 C 98 238, 84 280, 94 322 Z" fill="url(#ft-topSwooshGrad)" />
+      <path d="M 86 280 C 84 244, 110 220, 152 206 C 180 197, 202 192, 218 182 C 198 190, 176 194, 148 202 C 106 215, 84 242, 86 280 Z" fill="#A6F7F2" opacity="0.6" />
+      <path d="M 104 332 C 106 284, 132 246, 176 224 C 142 248, 118 286, 104 332 Z" fill="url(#ft-topSwooshGrad)" opacity="0.85" />
+      <path d="M 218 456 C 182 418, 204 344, 292 316 C 380 288, 462 258, 448 170 C 478 196, 484 264, 422 310 C 360 356, 256 356, 214 402 C 200 418, 204 438, 218 456 Z" fill="url(#ft-botSwooshGrad)" />
+      <path d="M 224 384 C 258 344, 344 336, 408 294 C 446 268, 464 234, 458 196 C 458 232, 438 262, 402 286 C 340 326, 256 336, 224 384 Z" fill="#EBF79E" opacity="0.55" />
+      <path d="M 248 402 C 286 366, 346 384, 430 332 C 380 388, 312 384, 248 402 Z" fill="url(#ft-botSwooshGrad)" />
+      <path d="M 386 346 C 424 328, 452 304, 468 274 C 456 308, 428 334, 386 346 Z" fill="url(#ft-botSwooshGrad)" opacity="0.9" />
+    </g>
+
+    <!-- Forecast Line Graph, Data Nodes, and Upward Arrow -->
+    <g>
+      <polygon points="88,376 171,264 179,272" fill="url(#ft-arrowGrad)" />
+      <polyline points="175,268 222,290 275,204 328,232 428,96" fill="none" stroke="url(#ft-arrowGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="175" cy="268" r="13.5" fill="url(#ft-arrowGrad)" />
+      <circle cx="222" cy="290" r="13.5" fill="url(#ft-arrowGrad)" />
+      <circle cx="275" cy="204" r="13.5" fill="url(#ft-arrowGrad)" />
+      <circle cx="328" cy="232" r="13.5" fill="url(#ft-arrowGrad)" />
+      <polygon points="460,52 400,80 426,98" fill="#63E29F" />
+      <polygon points="460,52 426,98 450,122" fill="url(#ft-arrowFacet)" />
+    </g>
+  </svg>
