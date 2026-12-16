@@ -1,5 +1,4 @@
 from fastapi import APIRouter, HTTPException
-import joblib
 import pandas as pd
 
 router = APIRouter()
