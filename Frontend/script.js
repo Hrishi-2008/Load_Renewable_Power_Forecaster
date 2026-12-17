@@ -60,19 +60,43 @@ function check(){
     }
 }
 
+
+// Configuring Chart Options (Done with AI)
+const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+
+    scales: {
+        x: {
+            ticks: {
+                autoSkip: true,
+                maxTicksLimit: 7,
+                maxRotation: 0,
+                minRotation: 0,
+
+                callback: function(value) {
+                    const date = new Date(
+                        this.getLabelForValue(value)
+                    );
+
+                    return date.toLocaleDateString("en-GB", {
+                        day: "2-digit",
+                        month: "short"
+                    });
+                }
+            },
+            title: {
+                display: true,
+                text: "Date"
+            }
+        }
+    }
+};
+
+
+// Displaying the Prediction as Charts. (Partially Done with AI)
+
 let PredictBtn = document.getElementById("PredictBtn");
-// PredictBtn.addEventListener("click",GetPredictions);
-// function GetPredictions(){
-//     if(!check()){
-//         console.log("Alert Sent Successfully.");
-//         return;
-//     }else{
-//         console.log("Passed to Predict Successfully");
-//     }
-
-// }
-
-
 document.getElementById("PredictBtn").addEventListener("click",GetPredictions);
 async function GetPredictions(){
 
@@ -129,7 +153,8 @@ async function GetPredictions(){
                     data: predictedLoad
                 }
             ]
-        }
+        },
+    options: chartOptions
     });
 
     new Chart(document.getElementById("Wind_Chart"), {
@@ -147,7 +172,8 @@ async function GetPredictions(){
                     data: predictedWind
                 }
             ]
-        }
+        },
+    options: chartOptions
     });
 
     new Chart(document.getElementById("Solar_Chart"), {
@@ -164,7 +190,8 @@ async function GetPredictions(){
                     data: predictedSolar
                 }
             ]
-        }
+        },
+    options: chartOptions
     });
 }
 
