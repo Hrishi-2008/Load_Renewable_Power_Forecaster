@@ -59,6 +59,8 @@ function check() {
     }
 }
 
+const ChartSection = document.getElementById("ChartsSection").innerHTML;
+
 let spinner = document.createElement("div");
 spinner.classList.add("spinner-border");
 spinner.style.width = "3rem";
@@ -138,7 +140,10 @@ async function GetPredictions() {
         return;
     }
 
-    document.getElementById("ChartsSection").classList.remove("d-none");
+    let section = document.getElementById("ChartsSection");
+    section.innerHTML = ChartSection;
+
+    section.classList.remove("d-none");
     let cardBodies = document.querySelectorAll('div[class="card-body"]');
     cardBodies.forEach(body => {
         body.appendChild(spinner.cloneNode(true));
