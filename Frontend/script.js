@@ -23,14 +23,10 @@ DateInput.addEventListener("change.bs.datepicker",(event) => {
     }
 });
 
-let CountryInput = document.getElementById("Country");
-CountryInput.addEventListener("change",(event) => {
-    if(event.currentTarget.value!=""){
-        Countryselected = true;
-    }else{
-        Countryselected = false;
-    }
-});
+
+let AlertIcon = document.createElement("img");
+AlertIcon.src = "Alert.svg";
+AlertIcon.alt = "Alert";
 
 function check(){
     let alert = document.getElementById("AlertMsg");
@@ -38,18 +34,21 @@ function check(){
     if(!Countryselected && !Dateselected){
         let msg = document.createElement("p");
         msg.textContent = "Select a Country and Input and Final Dates.";
+        alert.append(AlertIcon);
         alert.append(msg);
         alert.classList.remove("d-none");
         return false;
     }else if(!Countryselected){
         let msg = document.createElement("p");
         msg.textContent = "Select a Country.";
+        alert.append(AlertIcon);
         alert.append(msg);
         alert.classList.remove("d-none");
         return false;
     }else if(!Dateselected){
         let msg = document.createElement("p");
         msg.textContent = "Select Input and Final Dates.";
+        alert.append(AlertIcon);
         alert.append(msg);
         alert.classList.remove("d-none");
         return false;
@@ -68,9 +67,30 @@ const chartOptions = {
 
     scales: {
         x: {
+            afterBuildTicks: function(axis) {
+                const labels = axis.chart.data.labels;
+                const seenDates = new Set();
+
+                axis.ticks = axis.ticks.filter(tick => {
+                    const label = labels[Number(tick.value)];
+
+                    if (!label) return false;
+
+                    const dateKey = new Date(label)
+                        .toISOString()
+                        .slice(0, 10);
+
+                    if (seenDates.has(dateKey)) {
+                        return false;
+                    }
+
+                    seenDates.add(dateKey);
+                    return true;
+                });
+            },
+
             ticks: {
-                autoSkip: true,
-                maxTicksLimit: 7,
+                autoSkip: false,
                 maxRotation: 0,
                 minRotation: 0,
 
@@ -85,6 +105,7 @@ const chartOptions = {
                     });
                 }
             },
+
             title: {
                 display: true,
                 text: "Date"
@@ -111,11 +132,7 @@ async function GetPredictions(){
         if (existingChart) existingChart.destroy();
     });
 
-    // const country = document.getElementById("Country").value;
-    // const date1 = document.getElementById("date1").value;
-    // const date2 = document.getElementById("date2").value;
-
-    let country = CountryInput.value;
+    let country = selectedCountry;
 
     // const url = `http://127.0.0.1:8000/predict`+`?country=${country}`+`&date1=${date1}`+`&date2=${date2}`;
 
@@ -195,4 +212,109 @@ async function GetPredictions(){
     });
 }
 
+
+
+
+// ------------------------------------
+// Interactive Europe Country Map  (Done with AI)
+// ------------------------------------
+
+let selectedCountry = "";
+const europeMap = L.map("EuropeMap").setView([52, 10], 4);
+
+
+
+// Map GeoJSON country names to your dropdown values
+const countryCodeByName = {
+    "Austria": "AT",
+    "Belgium": "BE",
+    "Switzerland": "CH",
+    "Czech Republic": "CZ",
+    "Czechia": "CZ",
+    "Germany": "DE",
+    "Denmark": "DK",
+    "France": "FR",
+    "Luxembourg": "LU",
+    "Netherlands": "NL",
+    "Norway": "NO",
+    "Poland": "PL",
+    "Sweden": "SE"
+};
+
+let countryLayer;
+
+
+// Style each country
+function countryStyle(feature) {
+
+    const countryName = feature.properties.name;
+    const countryCode = countryCodeByName[countryName];
+
+    const isSelected = countryCode === selectedCountry;
+
+    return {
+        color: "#667575",
+        weight: 1,
+        fillColor: isSelected ? "#0784e8" : "#a9dcd6",
+        fillOpacity: isSelected ? 0.8 : 0.45
+    };
+}
+
+
+// Load country boundaries
+fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Unable to load country boundaries.");
+        }
+        return response.json();
+    })
+    .then(geoData => {
+
+        countryLayer = L.geoJSON(geoData, {
+
+            style: countryStyle,
+
+            onEachFeature: function(feature, layer) {
+
+                const countryName = feature.properties.name;
+                const countryCode = countryCodeByName[countryName];
+
+                // Only allow selection of your 12 supported countries
+                if (!countryCode) return;
+
+                layer.bindTooltip(countryName);
+
+                layer.on("click", function() {
+
+                    // Store the selected country code
+                    selectedCountry = countryCode;
+
+                    // Update country selection status
+                    Countryselected = true;
+
+                    // Highlight the selected country
+                    countryLayer.setStyle(countryStyle);
+
+                    console.log("Selected Country:", selectedCountry);
+                });
+
+                layer.on("mouseover", function() {
+                    layer.setStyle({
+                        weight: 2,
+                        color: "#222"
+                    });
+                });
+
+                layer.on("mouseout", function() {
+                    countryLayer.resetStyle(layer);
+                });
+            }
+
+        }).addTo(europeMap);
+
+    })
+    .catch(error => {
+        console.error("Map loading error:", error);
+    });
 
