@@ -1,24 +1,24 @@
 console.log("Js File is successfully linked.");
 
-let date1,date2;
+let date1, date2;
 let Countryselected = false;
 let Dateselected = false;
 
 let DateInput = document.getElementById("Dateoption");
 const initialDates = JSON.parse(DateInput.dataset.bsSelectedDates || "[]");
 if (initialDates.length >= 2) {
-  date1 = initialDates[0];
-  date2 = initialDates.at(-1);
-  Dateselected = true;
+    date1 = initialDates[0];
+    date2 = initialDates.at(-1);
+    Dateselected = true;
 }
 
-DateInput.addEventListener("change.bs.datepicker",(event) => {
+DateInput.addEventListener("change.bs.datepicker", (event) => {
     const allDates = event.dates;
-    if(allDates.length >= 2){
+    if (allDates.length >= 2) {
         date1 = allDates[0];
         date2 = allDates.at(-1);
         Dateselected = true;
-    }else{
+    } else {
         Dateselected = false;
     }
 });
@@ -28,36 +28,48 @@ let AlertIcon = document.createElement("img");
 AlertIcon.src = "Alert.svg";
 AlertIcon.alt = "Alert";
 
-function check(){
+function check() {
     let alert = document.getElementById("AlertMsg");
     alert.innerHTML = "";
-    if(!Countryselected && !Dateselected){
+    if (!Countryselected && !Dateselected) {
         let msg = document.createElement("p");
         msg.textContent = "Select a Country and Input and Final Dates.";
         alert.append(AlertIcon);
         alert.append(msg);
         alert.classList.remove("d-none");
         return false;
-    }else if(!Countryselected){
+    } else if (!Countryselected) {
         let msg = document.createElement("p");
         msg.textContent = "Select a Country.";
         alert.append(AlertIcon);
         alert.append(msg);
         alert.classList.remove("d-none");
         return false;
-    }else if(!Dateselected){
+    } else if (!Dateselected) {
         let msg = document.createElement("p");
         msg.textContent = "Select Input and Final Dates.";
         alert.append(AlertIcon);
         alert.append(msg);
         alert.classList.remove("d-none");
         return false;
-    }else{
+    } else {
         alert.innerHTML = "";
         alert.classList.add("d-none");
         return true;
     }
 }
+
+let spinner = document.createElement("div");
+spinner.classList.add("spinner-border");
+spinner.style.width = "3rem";
+spinner.style.height = "3rem";
+spinner.role = "status";
+
+let spinner_span = document.createElement("span");
+spinner_span.classList.add("visually-hidden");
+spinner_span.textContent = "Loading";
+
+spinner.appendChild(spinner_span);
 
 
 // Configuring Chart Options (Done with AI)
@@ -67,7 +79,7 @@ const chartOptions = {
 
     scales: {
         x: {
-            afterBuildTicks: function(axis) {
+            afterBuildTicks: function (axis) {
                 const labels = axis.chart.data.labels;
                 const seenDates = new Set();
 
@@ -94,7 +106,7 @@ const chartOptions = {
                 maxRotation: 0,
                 minRotation: 0,
 
-                callback: function(value) {
+                callback: function (value) {
                     const date = new Date(
                         this.getLabelForValue(value)
                     );
@@ -118,15 +130,24 @@ const chartOptions = {
 // Displaying the Prediction as Charts. (Partially Done with AI)
 
 let PredictBtn = document.getElementById("PredictBtn");
-document.getElementById("PredictBtn").addEventListener("click",GetPredictions);
-async function GetPredictions(){
+document.getElementById("PredictBtn").addEventListener("click", GetPredictions);
+async function GetPredictions() {
 
-    if(!check()){
+    if (!check()) {
         console.log("Alert Sent Successfully.");
         return;
     }
 
     document.getElementById("ChartsSection").classList.remove("d-none");
+    let cardBodies = document.querySelectorAll('div[class="card-body"]');
+    cardBodies.forEach(body => {
+        body.appendChild(spinner.cloneNode(true));
+    });
+
+    cardBodies.forEach(cardBody => {
+        cardBody.classList.add("d-flex", "align-items-center", "justify-content-center");
+    });
+
     ["Load_Chart", "Wind_Chart", "Solar_Chart"].forEach((id) => {
         const existingChart = Chart.getChart(id);
         if (existingChart) existingChart.destroy();
@@ -136,11 +157,29 @@ async function GetPredictions(){
 
     // const url = `http://127.0.0.1:8000/predict`+`?country=${country}`+`&date1=${date1}`+`&date2=${date2}`;
 
-    const url = `https://fluxtrend-backend-service.onrender.com/predict`+`?country=${country}`+`&date1=${date1}`+`&date2=${date2}`;
+    const url = `https://fluxtrend-backend-service.onrender.com/predict` + `?country=${country}` + `&date1=${date1}` + `&date2=${date2}`;
 
-    const response = await fetch(url);
-    const result = await response.json();
-    
+    let result;
+    let charts_ids = ["Load_Chart", "Wind_Chart", "Solar_Chart"];
+    try {
+        const response = await fetch(url);
+        result = await response.json();
+    } finally {
+        let i = 0;
+        document.querySelectorAll(".card-body .spinner-border")
+            .forEach(s => s.remove());
+        cardBodies.forEach(cardBody => {
+            cardBody.classList.remove("d-flex", "align-items-center", "justify-content-center");
+            let container = document.createElement("div");
+            container.classList.add("chart-container");
+            let chart = document.createElement("canvas");
+            chart.id = charts_ids[i];
+            i++;
+            container.appendChild(chart);
+            cardBody.appendChild(container);
+        });
+    }
+
     console.log(result);
 
     const data = result.data;
@@ -157,10 +196,10 @@ async function GetPredictions(){
     const actualSolar = data.map(row => row.actual_solar);
 
     new Chart(document.getElementById("Load_Chart"), {
-    type: "line",
-    data: {
-        labels: dates,
-        datasets: [
+        type: "line",
+        data: {
+            labels: dates,
+            datasets: [
                 {
                     label: "Actual Load",
                     data: actualLoad
@@ -171,15 +210,15 @@ async function GetPredictions(){
                 }
             ]
         },
-    options: chartOptions
+        options: chartOptions
     });
 
     new Chart(document.getElementById("Wind_Chart"), {
-    type: "line",
-    data: {
-        labels: dates,
-        datasets: [
-                
+        type: "line",
+        data: {
+            labels: dates,
+            datasets: [
+
                 {
                     label: "Actual Wind",
                     data: actualWind
@@ -190,14 +229,14 @@ async function GetPredictions(){
                 }
             ]
         },
-    options: chartOptions
+        options: chartOptions
     });
 
     new Chart(document.getElementById("Solar_Chart"), {
-    type: "line",
-    data: {
-        labels: dates,
-        datasets: [
+        type: "line",
+        data: {
+            labels: dates,
+            datasets: [
                 {
                     label: "Actual Solar",
                     data: actualSolar
@@ -208,7 +247,7 @@ async function GetPredictions(){
                 }
             ]
         },
-    options: chartOptions
+        options: chartOptions
     });
 }
 
@@ -220,8 +259,7 @@ async function GetPredictions(){
 // ------------------------------------
 
 let selectedCountry = "";
-const europeMap = L.map("EuropeMap").setView([52, 10], 4);
-
+const europeMap = L.map("EuropeMap").setView([52, 10], 5);
 
 
 // Map GeoJSON country names to your dropdown values
@@ -275,38 +313,44 @@ fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.g
 
             style: countryStyle,
 
-            onEachFeature: function(feature, layer) {
+            onEachFeature: function (feature, layer) {
 
                 const countryName = feature.properties.name;
                 const countryCode = countryCodeByName[countryName];
 
-                // Only allow selection of your 12 supported countries
+                // Ignore countries that are not in your dataset
                 if (!countryCode) return;
 
-                layer.bindTooltip(countryName);
+                // Permanently display the country name
+                layer.bindTooltip(countryName, {
+                    permanent: true,
+                    direction: "center",
+                    className: "country-label"
+                });
 
-                layer.on("click", function() {
+                // Place the label at the centre of the country
+                layer.openTooltip(layer.getBounds().getCenter());
 
-                    // Store the selected country code
+                // Select country when clicked
+                layer.on("click", function () {
+
                     selectedCountry = countryCode;
-
-                    // Update country selection status
                     Countryselected = true;
 
-                    // Highlight the selected country
                     countryLayer.setStyle(countryStyle);
 
                     console.log("Selected Country:", selectedCountry);
                 });
 
-                layer.on("mouseover", function() {
+                // Hover effect
+                layer.on("mouseover", function () {
                     layer.setStyle({
                         weight: 2,
                         color: "#222"
                     });
                 });
 
-                layer.on("mouseout", function() {
+                layer.on("mouseout", function () {
                     countryLayer.resetStyle(layer);
                 });
             }
