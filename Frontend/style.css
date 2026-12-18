@@ -1,5 +1,10 @@
 body {
-    background-color: rgb(201, 248, 244);
+  background-image: url('Background.svg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 #AlertMsg {
@@ -20,6 +25,44 @@ body {
     }
 }
 
+/* Dashboard navigation */
+#dashboardTabs {
+    border-bottom: 1px solid #dee2e6;
+}
+
+#dashboardTabs .nav-link {
+    color: #667085;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.6rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem 0.5rem 0 0;
+    margin-bottom: -1px;
+}
+
+#dashboardTabs .nav-link:hover {
+    color: #087f8c;
+    border-color: transparent;
+}
+
+#dashboardTabs .nav-link.active {
+    color: #172525;
+    background-color: #fff;
+    border-color: #dee2e6 #dee2e6 #fff;
+}
+
+/* Tab content */
+#dashboardTabContent {
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 1.5rem;
+}
+
+#NavBar {
+    scroll-margin-top: 15px;
+}
 
 
 /* Below CSS belongs to Map and Charts (Done with AI).*/
@@ -52,8 +95,4 @@ body {
     display: none;
 }
 
-.chart-container {
-    position: relative;
-    width: 100%;
-    height: 350px;
-}
+

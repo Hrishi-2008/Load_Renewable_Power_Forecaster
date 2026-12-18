@@ -74,6 +74,35 @@ spinner_span.textContent = "Loading";
 spinner.appendChild(spinner_span);
 
 
+let Result = document.getElementById("Result");
+
+let NavLinks = document.querySelectorAll('button[class="nav-link"]');
+NavLinks.forEach(button => {
+    button.addEventListener("click",(event) => {
+        let TargetNavLink = document.querySelector(".nav-link.active");
+        TargetNavLink.classList.remove("active");
+        if(TargetNavLink){
+            let TargetSelector = TargetNavLink.getAttribute('data-bs-target');
+            if(TargetSelector){
+                let TargetElement = document.querySelector(TargetSelector);
+                if(TargetElement){
+                    TargetElement.classList.remove("active","show");
+                }
+            }
+        }
+        let curr_button = event.currentTarget;
+        curr_button.classList.add("active");
+        TargetSelector = curr_button.getAttribute('data-bs-target');
+        if(TargetSelector){
+            let TargetElement = document.querySelector(TargetSelector);
+            if(TargetElement){
+                TargetElement.classList.add("active","show");
+            }
+        }
+    });
+});
+
+
 // Configuring Chart Options (Done with AI)
 const chartOptions = {
     responsive: true,
@@ -143,7 +172,14 @@ async function GetPredictions() {
     let section = document.getElementById("ChartsSection");
     section.innerHTML = ChartSection;
 
-    section.classList.remove("d-none");
+    Result.classList.remove("d-none");
+    requestAnimationFrame(() => {
+        document.getElementById("NavBar").scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start' 
+        });
+    });
+
     let cardBodies = document.querySelectorAll('div[class="card-body"]');
     cardBodies.forEach(body => {
         body.appendChild(spinner.cloneNode(true));
@@ -253,6 +289,13 @@ async function GetPredictions() {
             ]
         },
         options: chartOptions
+    });
+
+    requestAnimationFrame(() => {
+        document.getElementById("NavBar").scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start' 
+        });
     });
 }
 

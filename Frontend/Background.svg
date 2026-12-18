@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    
+    <linearGradient id="baseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a8e3f0" />
+      <stop offset="35%" stop-color="#d2f1f7" />
+      <stop offset="65%" stop-color="#eafaf6" />
+      <stop offset="100%" stop-color="#cbeee8" />
+    </linearGradient>
+
+    
+    <radialGradient id="topGlow" cx="62%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+      <stop offset="60%" stop-color="#e8faf8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#b5e8e4" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="wave1" x1="20%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#90dce0" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#64c8c0" stop-opacity="0.32" />
+    </linearGradient>
+
+    <linearGradient id="wave2" x1="0%" y1="100%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#7fd3df" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#8ee2cf" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#a8ebd4" stop-opacity="0.18" />
+    </linearGradient>
+
+    <linearGradient id="wave3" x1="30%" y1="100%" x2="100%" y2="40%">
+      <stop offset="0%" stop-color="#63c7c8" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#83dfbc" stop-opacity="0.22" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="1920" height="1080" fill="url(#baseGrad)" />
+  <rect width="1920" height="1080" fill="url(#topGlow)" />
+
+  
+  <path d="M 0,680 C 320,620 560,820 960,560 C 1320,320 1580,440 1920,360 L 1920,1080 L 0,1080 Z" fill="url(#wave1)" />
+  <path d="M 380,1080 C 720,860 980,520 1440,560 C 1660,580 1800,520 1920,460 L 1920,1080 Z" fill="url(#wave2)" />
+  <path d="M 860,1080 C 1150,820 1420,760 1920,700 L 1920,1080 Z" fill="url(#wave3)" />
+
+  
+  <path d="M 0,0 L 1920,0 L 1920,190 C 1480,310 1080,120 620,240 C 320,320 140,210 0,140 Z" fill="#ffffff" fill-opacity="0.22" />
+</svg>
