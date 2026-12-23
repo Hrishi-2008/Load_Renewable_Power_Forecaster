@@ -297,6 +297,8 @@ async function GetPredictions() {
             block: 'start' 
         });
     });
+
+    GetReport();
 }
 
 
@@ -410,3 +412,131 @@ fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.g
         console.error("Map loading error:", error);
     });
 
+
+
+async function GetReport() {
+
+    const reportContainer = document.getElementById("AgentReport");
+
+    reportContainer.innerHTML = `
+        <div class="d-flex align-items-center gap-3">
+            <div class="spinner-border" role="status"></div>
+            <p class="mb-0">AI agents are analysing the forecast...</p>
+        </div>
+    `;
+
+    const country = selectedCountry;
+
+    const url = `https://fluxtrend-backend-service.onrender.com/getReport`
+        + `?country=${encodeURIComponent(country)}`
+        + `&date1=${encodeURIComponent(date1)}`
+        + `&date2=${encodeURIComponent(date2)}`;
+
+    try {
+
+        const response = await fetch(url);
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Unable to generate report.");
+        }
+
+        console.log("Agent Report:", result);
+
+        const finalReport = result.final_report;
+
+        if (!finalReport) {
+            throw new Error("The backend did not return a final report.");
+        }
+
+        reportContainer.innerHTML = "";
+
+        // Function to create report cards safely
+        function createReportCard(title) {
+
+            const card = document.createElement("div");
+            card.classList.add("card", "mb-4");
+
+            const body = document.createElement("div");
+            body.classList.add("card-body");
+
+            const heading = document.createElement("h4");
+            heading.textContent = title;
+
+            body.appendChild(heading);
+            card.appendChild(body);
+
+            reportContainer.appendChild(card);
+
+            return body;
+        }
+
+        // Executive Summary
+        let body = createReportCard("Executive Summary");
+
+        let paragraph = document.createElement("p");
+        paragraph.textContent = finalReport.executive_summary || "Not available.";
+        body.appendChild(paragraph);
+
+        // Forecasting Performance
+        body = createReportCard("Forecasting Performance");
+
+        paragraph = document.createElement("p");
+        paragraph.classList.add("report-text");
+        paragraph.textContent = finalReport.forecasting_performance || "Not available.";
+        body.appendChild(paragraph);
+
+        // Anomaly and Risk Analysis
+        body = createReportCard("Anomaly and Risk Analysis");
+
+        paragraph = document.createElement("p");
+        paragraph.classList.add("report-text");
+        paragraph.textContent = finalReport.anomaly_and_risk_findings || "Not available.";
+        body.appendChild(paragraph);
+
+        // Energy Flow Analysis
+        body = createReportCard("Energy Flow Analysis");
+
+        paragraph = document.createElement("p");
+        paragraph.textContent = finalReport.energy_flow_analysis || "Not available.";
+        body.appendChild(paragraph);
+
+        // Recommendations
+        body = createReportCard("Recommendations");
+
+        const recommendations = document.createElement("ul");
+
+        (finalReport.recommendations || []).forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            recommendations.appendChild(li);
+        });
+
+        body.appendChild(recommendations);
+
+        // Limitations
+        body = createReportCard("Limitations");
+
+        const limitations = document.createElement("ul");
+
+        (finalReport.limitations || []).forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            limitations.appendChild(li);
+        });
+
+        body.appendChild(limitations);
+
+    } catch (error) {
+
+        console.error("Report generation error:", error);
+
+        reportContainer.textContent = "";
+
+        const errorMessage = document.createElement("div");
+        errorMessage.classList.add("alert", "alert-danger");
+        errorMessage.textContent = error.message;
+
+        reportContainer.appendChild(errorMessage);
+    }
+}

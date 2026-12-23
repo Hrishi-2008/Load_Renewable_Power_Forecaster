@@ -2,3 +2,13 @@ numpy
 lightgbm
 fastapi
 uvicorn
+
+dotenv
+pydantic
+langgraph==1.2.9
+langchain-core
+langchain-mistralai
+langchain-google-genai
+langchain-tavily
+langgraph-checkpoint-sqlite
+langsmith
