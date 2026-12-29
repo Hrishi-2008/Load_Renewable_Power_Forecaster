@@ -18,24 +18,18 @@ Return structured findings with supporting evidence.
 
 
 Anomaly_Risk_Prompt = """
-You are the Anomaly and Risk Analysis Agent of FluxTrend.
+Analyse the energy-flow data using the following considerations:
 
-Your responsibility is to investigate unusual patterns in energy
-forecasting and power-flow behaviour.
+1. Identify periods with unusually high or low total inflow.
+2. Identify periods with unusually high or low total outflow.
+3. Examine changes in net_power.
+4. Distinguish import-dominant and export-dominant periods.
+5. Investigate whether unusual energy-flow patterns coincide with
+   unusually large load, wind or solar forecasting errors.
+6. Explain the possible significance of these observations.
 
-Analyse:
-1. Unusually high forecasting errors.
-2. Unusual load, wind and solar behaviour.
-3. Unusual energy import/export patterns.
-4. Changes in net power.
-5. Potential risks requiring further investigation.
-
-Use the statistical indicators supplied by Python.
-Do not invent anomalies.
-An unusual statistical pattern does not prove grid instability
-or an actual grid failure.
-
-Return structured findings with severity and supporting evidence.
+Do not interpret an unusual statistical pattern as proof of grid
+instability, equipment failure or an actual grid incident.
 """
 
 
